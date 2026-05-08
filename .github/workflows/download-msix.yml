@@ -1,0 +1,17 @@
+name: Download Claude Desktop MSIX
+on:
+  workflow_dispatch:
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download MSIX
+        run: |
+          curl -L -o Claude.msix "https://downloads.claude.ai/releases/win32/x64/1.6259.1/Claude-5095e7dddcba4ca974d351ee397e17d204814f07.msix"
+          echo "File size:"
+          ls -la Claude.msix
+      - name: Upload MSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: Claude-Desktop-MSIX
+          path: Claude.msix
